@@ -1,0 +1,85 @@
+package activity5;
+import java.util.*;
+public class Activity5 {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        int units1=0, units2=0, units3=0;
+        int grade1=0, grade2=0, grade3=0;
+        int totalUnits=0;
+        double aveGrade=0, gradePoints=0;
+        String gradeScale="";
+
+        System.out.println("GPA Calculator");
+        System.out.println("===========================");
+
+        System.out.print("No. of Subjects (max 3): ");
+        int n = sc.nextInt();
+        System.out.println("===========================");
+        
+        if(n>=1){
+            System.out.println("Computer Programming");
+            System.out.print("Units  : ");
+            units1 = sc.nextInt();
+            System.out.print("Grades : ");
+            grade1 = sc.nextInt();
+            totalUnits += units1;
+            aveGrade += grade1 * units1;
+        }
+
+        if(n>=2){
+            System.out.println("Human Computer Interaction");
+            System.out.print("Units  : ");
+            units2 = sc.nextInt();
+            System.out.print("Grades : ");
+            grade2 = sc.nextInt();
+            totalUnits += units2;
+            aveGrade += grade2 * units2;
+        }
+
+        if(n==3){
+            System.out.println("Discrete Mathematics");
+            System.out.print("Units  : ");
+            units3 = sc.nextInt();
+            System.out.print("Grades : ");
+            grade3 = sc.nextInt();
+            totalUnits += units3;
+            aveGrade += grade3 * units3;
+        }
+
+        aveGrade = aveGrade / totalUnits;
+        aveGrade = Math.round(aveGrade * 100.0) / 100.0;
+
+        if (aveGrade >= 86) {
+            gradeScale = "A";
+            gradePoints = 4;
+        } 
+        else if (aveGrade >= 73) {
+            gradeScale = "B";
+            gradePoints = 3;
+        } 
+        else if (aveGrade >= 67) {
+            gradeScale = "C+";
+            gradePoints = 2.5;
+        } 
+        else if (aveGrade >= 60) {
+            gradeScale = "C";
+            gradePoints = 2;
+        } 
+        else if (aveGrade >= 50) {
+            gradeScale = "C-";
+            gradePoints = 1;
+        } 
+        else {
+            gradeScale = "F";
+            gradePoints = 0;
+        }
+
+        System.out.println("===========================");
+        System.out.println("Total Unit(s) : " + totalUnits);
+        System.out.println("Ave. Grade         : " + aveGrade);
+        System.out.println("Ave. Grade Scale   : " + gradeScale);
+        System.out.println("Total Grade Points : " + gradePoints * n);
+        System.out.println("===========================");
+    }
+}
